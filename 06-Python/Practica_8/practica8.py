@@ -21,7 +21,7 @@ def menu():
 
     return opcion
 
-# ? Ejercicio 3. Leer y filtrar datos
+# ? Ejercicio 2. Leer y filtrar datos
 def leer_filtrar_datos(nombre_fichero):
     lpk = []
     lad = []
@@ -84,7 +84,7 @@ def leer_filtrar_datos(nombre_fichero):
 
 
 
-# ? Funcion para dibujar las gráficas. 
+# ? Ejercicio 3. Funcion para dibujar las gráficas. 
 def dibujar_graficas(lpk, lad, lat, lcr):
     """
     Dibuja en una sola ventana dos subgráficas alineadas:
@@ -165,13 +165,70 @@ def dibujar_graficas(lpk, lad, lat, lcr):
     plt.tight_layout()
     plt.show()
 
+# ? Ejercicio 4. Mostrar información de los perfiles
+def mostrar_informacion_perfiles(lpk, lad, lat):
+    # ! Obtengo la cantidad de perfiles según la cantidad de pk que tengo
+    total_perfiles = len(lpk) 
+    
+    # ! Para porcentajes de cada uno
+    numero_desmonte = 0
+    numero_terraplen = 0
+    numero_paso = 0
 
+    # ! vars de sumatoria para la media
+    suma_demonte = 0
+    suma_terraplen = 0
+    
+    # ! Recorrer todos los perfiles
+    for i in range(total_perfiles):
+        # verfica el criterio de aceptación de tu elemento
+        if lad[i] > 0:
+            numero_desmonte += 1
+            suma_demonte += lad[i]
+        elif lat[i] >0:
+            numero_terraplen += 1
+            suma_terraplen += lat[i]
+        else:
+            numero_paso += 1
+            
+    # parte / todo = % / 100
+    
+    # ! Calcular porcentajes
+    porcentaje_desmonte = (numero_desmonte / total_perfiles * 100)
+    porcentaje_terraplen = (numero_terraplen / total_perfiles * 100)
+    porcentaje_punto_paso = (numero_paso / total_perfiles * 100)
+    
+    # ! Calcular medias
+    media_desmonte = 0
+    media_terraplen = 0
+    
+    if numero_desmonte > 0:
+        media_desmonte = suma_demonte / numero_desmonte
+    if numero_terraplen > 0:
+        media_terraplen = suma_terraplen / numero_terraplen
+        
+    # ! Mostrar los resultados
+    print("Un", round(porcentaje_desmonte, 2), "% de los perfiles son por desmonte, un", 
+          round(porcentaje_terraplen, 2), "son por terraplén y un", round(porcentaje_punto_paso, 2), 
+          "% son por puntos de paso.")
+    print("El área media de los perfiles por desmonte es de", round(media_desmonte, 2), "m2.")
+    print("El área media de los perfiles por terraplen es de", round(media_terraplen, 2), "m2.")
+
+# ? Ejercicio 5: Exportar perfiles
+# TODO: Implementarlo
+
+# ? Ejercicio 6: Calcular volumne por tramo
+def calcular_volumen_tramo(area_i, area_siguiente, distancia):
+    return ((area_i + area_siguiente) / 2) * distancia # ! Esto es el volumen
+
+
+# ? Definición de la función principal
 def principal():
     datos_filtrados = leer_filtrar_datos("perfiles.txt")
     
     
     if datos_filtrados is not None:
-        lkp = datos_filtrados[0]
+        lpk = datos_filtrados[0]
         lad = datos_filtrados[1]
         lat = datos_filtrados[2]
         lm = datos_filtrados[3]
@@ -183,9 +240,9 @@ def principal():
             opcion = menu()
             
             if opcion == 1:
-                dibujar_graficas(lkp, lad, lat, lcr)
+                dibujar_graficas(lpk, lad, lat, lcr)
             if opcion == 2:
-                print("TODO: Opcion 2")
+                mostrar_informacion_perfiles(lpk, lad, lat)
             if opcion == 3:
                 print("TODO: Opcion 3")
             if opcion == 4:
